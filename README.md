@@ -12,10 +12,18 @@ maintained extensions) for Open Data Services docs projects.
   - https://sphinxcontrib-opendataservices.readthedocs.io/en/latest/
   - https://sphinxcontrib-opendataservices-jsonschema.readthedocs.io/en/latest/use.html
 
-## Building the documentation
+## Set up your development environment
 
-### Build the docs locally
-  
+### Using GitHub Codespaces
+
+A [codespace](https://docs.github.com/en/codespaces) is a development environment that’s hosted in the cloud. You can connect to a codespace from your browser or from Visual Studio Code.
+
+To set up your development environment in a codespace, click the  green **<> Code** button, select **Codespaces**, and click **Create codespace on \<branch-name\>**.
+
+A web-based version of Visual Studio Code will open in a new browser tab. You can use the integrated terminal to run the commands in [build the docs locally](#build-the-docs-locally)
+
+### On your local machine
+
 Assuming a unix based system:
 
 ```
@@ -36,23 +44,27 @@ source .ve/bin/activate
 # Install requirements
 pip install --upgrade pip setuptools
 pip install -r requirements.txt
+```
 
-# Build the docs
+## Building the documentation
+
+### Build the docs locally
+
+```
 cd docs
 make dirhtml
 ```
 
 Built docs are in `docs/_build/dirhtml`.
 
-
 Viewing the docs:
+
 ```
 cd _build/dirhtml
 python -m http.server
 ```
 
 Then go to http://localhost:8000/ in a browser.
-
 
 ### Building on readthedocs
 
@@ -67,8 +79,6 @@ Initial setup:
 * Requirements file: `requirements.txt`
 * Python interpreter: "CPython 3.x"
 * Click "Submit" button
-
-
 
 ### Translations
 
