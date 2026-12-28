@@ -16,6 +16,8 @@ maintained extensions) for Open Data Services docs projects.
 
 ### Build the docs locally
   
+You need Python 3.13 or later.
+
 Assuming a unix based system:
 
 ```
