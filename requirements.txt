@@ -4,6 +4,8 @@
 #
 #    pip-compile
 #
+accessible-pygments==0.0.5
+    # via furo
 alabaster==1.0.0
     # via sphinx
 anyio==4.16.0
@@ -16,6 +18,8 @@ babel==2.19.0
     # via
     #   sphinx
     #   sphinx-intl
+beautifulsoup4==4.15.0
+    # via furo
 certifi==2026.11.20
     # via requests
 charset-normalizer==3.5.3
@@ -30,10 +34,11 @@ docutils==0.23.2
     # via
     #   myst-parser
     #   sphinx
-    #   sphinx-rtd-theme
     #   sphinx-togglebutton
     #   sphinxcontrib-opendataservices
     #   sphinxcontrib-opendataservices-jsonschema
+furo==2025.12.19
+    # via odsc-default-sphinx-theme
 h11==0.16.0
     # via uvicorn
 idna==3.22
@@ -73,12 +78,17 @@ myst-parser==5.2.1
     #   -r requirements.in
     #   sphinxcontrib-opendataservices
     #   sphinxcontrib-opendataservices-jsonschema
+odsc-default-sphinx-theme==0.1.1
+    # via -r requirements.in
 packaging==26.4
     # via
     #   sphinx
     #   wheel
 pygments==2.21.1
-    # via sphinx
+    # via
+    #   accessible-pygments
+    #   furo
+    #   sphinx
 pyyaml==6.0.5
     # via myst-parser
 referencing==0.37.0
@@ -93,21 +103,23 @@ rpds-py==2026.12.2
     # via referencing
 snowballstemmer==3.2.1
     # via sphinx
+soupsieve==4.1.6
+    # via beautifulsoup4
 sphinx==9.2.0
     # via
     #   -r requirements.in
+    #   furo
     #   myst-parser
     #   sphinx-autobuild
+    #   sphinx-basic-ng
     #   sphinx-intl
-    #   sphinx-rtd-theme
     #   sphinx-togglebutton
-    #   sphinxcontrib-jquery
     #   sphinxcontrib-opendataservices
 sphinx-autobuild==2025.8.25
     # via -r requirements.in
+sphinx-basic-ng==1.0.0b2
+    # via furo
 sphinx-intl==2.4.0
-    # via -r requirements.in
-sphinx-rtd-theme==3.1.1
     # via -r requirements.in
 sphinx-togglebutton==0.4.5
     # via -r requirements.in
@@ -117,8 +129,6 @@ sphinxcontrib-devhelp==2.0.0
     # via sphinx
 sphinxcontrib-htmlhelp==2.1.0
     # via sphinx
-sphinxcontrib-jquery==4.1
-    # via sphinx-rtd-theme
 sphinxcontrib-jsmath==2.0.0
     # via sphinx
 sphinxcontrib-opendataservices==0.6.0
@@ -134,7 +144,9 @@ sphinxcontrib-serializinghtml==2.0.0
 starlette==1.11.2
     # via sphinx-autobuild
 typing-extensions==4.16.0
-    # via anyio
+    # via
+    #   anyio
+    #   beautifulsoup4
 urllib3==2.8.1
     # via requests
 uvicorn==0.58.0

@@ -33,7 +33,6 @@
 extensions = ['myst_parser',
               'sphinxcontrib.opendataservices',
               'sphinxcontrib.jsonschema',
-              'sphinx_rtd_theme',
               'sphinx.ext.todo',
               'sphinx.ext.autodoc',
               'sphinx_togglebutton',]
@@ -109,8 +108,8 @@ exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
 #
 # show_authors = False
 
-# The name of the Pygments (syntax highlighting) style to use.
-pygments_style = 'sphinx'
+# The theme sets the Pygments (syntax highlighting) styles, so don't set
+# pygments_style here.
 
 # A list of ignored prefixes for module index sorting.
 # modindex_common_prefix = []
@@ -127,7 +126,7 @@ todo_include_todos = False
 # The theme to use for HTML and HTML Help pages.  See the documentation for
 # a list of builtin themes.
 
-html_theme = 'sphinx_rtd_theme'
+html_theme = 'odsc_default_sphinx_theme'
 
 html_css_files = [
     'custom.css',
