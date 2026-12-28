@@ -130,6 +130,7 @@ html_theme = 'odsc_default_sphinx_theme'
 
 html_css_files = [
     'custom.css',
+    'togglebutton-fixes.css',
 ]
 
 # Theme options are theme-specific and customize the look and feel of a theme

@@ -1,0 +1,6 @@
+/* Make the dropdown arrow match the title text, so that it's visible in dark mode.
+   Remove this file once sphinx-togglebutton includes the fix:
+   https://github.com/executablebooks/sphinx-togglebutton/pull/79 */
+button.toggle-button {
+  color: inherit;
+}
