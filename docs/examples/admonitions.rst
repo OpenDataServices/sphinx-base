@@ -145,19 +145,8 @@ This requires the sphinx_togglebutton extention to be installed.
 
 It is also possible to customise using css:
 
-.. code-block:: css
-
-   .admonition.external-link {
-     border-color: rgb(190, 93, 130);
-     background-color: rgb(190, 93, 130, 0.25);
-   }
-   .admonition.external-link > .admonition-title {
-     background-color: rgba(190, 93, 130, 0.5);
-     border-color: rgb(190, 93, 130);
-   }
-   .admonition.external-link > .admonition-title::before {
-     content: "\f0c1";
-   }
+.. literalinclude:: ../_static/custom.css
+   :language: css
 
 .. code-block:: rest
 

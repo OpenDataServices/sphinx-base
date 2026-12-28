@@ -16,6 +16,8 @@ maintained extensions) for Open Data Services docs projects.
 
 ### Build the docs locally
   
+You need Python 3.13 or later.
+
 Assuming a unix based system:
 
 ```
@@ -52,6 +54,15 @@ python -m http.server
 ```
 
 Then go to http://localhost:8000/ in a browser.
+
+Alternatively, serve the docs and rebuild them whenever you save a change. From the
+`docs` directory:
+
+```
+make autobuild
+```
+
+Then go to http://localhost:8000/ in a browser. Press Ctrl+C to stop.
 
 
 ### Building on readthedocs

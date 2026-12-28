@@ -42,6 +42,14 @@ someone might be using it, so here's an example: **re**\ ``Structured``\ *Text*.
 It is also possible to link to documented items, such as
 :class:`api_sample.RandomNumberGenerator`.
 
+.. [1] This is a manually numbered footnote.
+
+.. [#] This is an anonymous auto-numbered footnote.
+
+.. [#label] This is a labeled auto-numbered footnote.
+
+.. [*] This is a symbolic footnote.
+
 Interpreted text
 ----------------
 
@@ -152,7 +160,7 @@ References
 ==========
 
 Footnotes
-~~~~~~~~~~~
+---------
 
 Here we have a footnote. [#doubleColon]_
 
@@ -173,7 +181,7 @@ and ``]_``.  This follow the basic pattern in restructured text to use concise
 symbol combinations inside a paragraph that are unlikely to appear in normal text.
 
 There is also simple markup to do hyperlinks, both to web URL's and as
-cross references within a Sphinx document, like to :ref:`transformation`.
+cross references within a Sphinx document, like to :ref:`a-ref`.
 
 More elaborate documents by some of the authors are
 http://introcs.cs.luc.edu and
