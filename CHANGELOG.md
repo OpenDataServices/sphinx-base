@@ -18,6 +18,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 * Fix Sphinx build warnings in the example pages
 * Build with `dirhtml` on Read the Docs, to match local builds
 * Fix the path to the docson viewer in the features page, so that it works with `dirhtml`
+* Switch to the Open Data Services theme (odsc-default-sphinx-theme)
 
 ## 2024-01-26
 
