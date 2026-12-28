@@ -55,12 +55,14 @@ python -m http.server
 
 Then go to http://localhost:8000/ in a browser.
 
-Alternatively, use sphinx-autobuild to serve the docs and rebuild them whenever you
-save a change. From the `docs` directory:
+Alternatively, serve the docs and rebuild them whenever you save a change. From the
+`docs` directory:
 
 ```
-sphinx-autobuild -b dirhtml . _build/dirhtml
+make autobuild
 ```
+
+Then go to http://localhost:8000/ in a browser. Press Ctrl+C to stop.
 
 
 ### Building on readthedocs
