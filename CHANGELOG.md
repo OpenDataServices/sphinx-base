@@ -14,6 +14,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 
 * Update all requirements to latest version, including Sphinx 9 (our own extensions too)
 * Switch to Python 3.14. Python 3.13 is now the minimum version
+* Set `language` to `en`, as Sphinx warns if it is `None`
+* Fix Sphinx build warnings in the example pages
 
 ## 2024-01-26
 
