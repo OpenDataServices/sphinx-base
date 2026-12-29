@@ -141,7 +141,7 @@ The class attribute can be set to another admonition type:
 
    Remove toggle-shown class to start closed
 
-This requires the sphinx_togglebutton extention to be installed.
+This requires the sphinx_togglebutton extension to be installed.
 
 It is also possible to customise using css:
 

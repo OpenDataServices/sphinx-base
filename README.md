@@ -103,7 +103,7 @@ When the translations are filled in transifex you need to run:
 tx pull -a -f
 ```
 
-These should then be commited and then pushed to GitHub (so that actual
+These should then be committed and then pushed to GitHub (so that actual
 deployed translations are always version controlled).
 
 Running the build in another language:

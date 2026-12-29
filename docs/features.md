@@ -2,7 +2,7 @@
 
 ## Tables
 
-Table without horizonal scrollbar:
+Table without horizontal scrollbar:
 
 ```{eval-rst}
 .. list-table::
