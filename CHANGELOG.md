@@ -11,6 +11,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 - Add sphinx-autobuild, to rebuild and reload the docs automatically when editing locally
 - Add a reusable GitHub Actions workflow to check Markdown formatting with mdformat
 - Add a reusable GitHub Actions workflow to check spelling with typos
+- Add a reusable GitHub Actions workflow to check that the Sphinx build succeeds without warnings
 
 ### Changed
 

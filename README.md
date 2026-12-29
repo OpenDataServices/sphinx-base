@@ -124,6 +124,7 @@ GitHub Actions runs these checks on pull requests, and on pushes to `main`.
 
 - [Markdown formatting](#markdown-formatting) (`.github/workflows/mdformat.yml` / `.mdformat.toml`)
 - [Spelling](#spelling) (`.github/workflows/typos.yml` / `.typos.toml`)
+- [Sphinx build](#sphinx-build) (`.github/workflows/sphinx-build.yml`)
 
 To run the checks locally, install the development requirements in your venv:
 
@@ -157,15 +158,35 @@ The check looks for common misspellings, so it won't find every mistake. It does
 
 To accept a word or skip a file, edit `.typos.toml`. You can also use it to choose which variety of English to enforce, by changing `locale`.
 
+### Sphinx build
+
+To check that the docs build without errors or warnings, from the `docs` directory:
+
+```
+make clean dirhtml SPHINXOPTS="-W --keep-going"
+```
+
+Projects that use Read the Docs don't need this workflow if they build pull requests and set `fail_on_warning: true` in `.readthedocs.yaml`, as this repository does. It's intended for projects that are hosted elsewhere.
+
+The workflow uses Python 3.14 by default. To use a different version, set `python-version` in the workflow file that calls it:
+
+```yaml
+jobs:
+  sphinx-build:
+    uses: OpenDataServices/sphinx-base/.github/workflows/sphinx-build.yml@main
+    with:
+      python-version: "3.12"
+```
+
 ### Reusing the checks in other projects
 
-Each check has its own workflow, so that you can choose which to use. The workflows run in your project, using your project's own configuration and development requirements.
+Each check has its own workflow, so that you can choose which to use. The workflows run in your project, using your project's own configuration and requirements.
 
 To add a check to a project:
 
 1. Copy the check's configuration file, if it has one, and edit it to suit the project. The list in [Checks](#checks) shows the files for each check.
 
-1. Add the packages that the check needs to `requirements-dev.in`, copying the file from this repository if the project doesn't have one. Then compile it:
+1. Add any development packages that the check needs to `requirements-dev.in`, copying the file from this repository if the project doesn't have one. Then compile it:
 
    ```
    pip-compile requirements-dev.in
@@ -191,7 +212,7 @@ To add a check to a project:
        uses: OpenDataServices/sphinx-base/.github/workflows/<check>.yml@main
    ```
 
-1. Commit the changes, including the compiled `requirements-dev.txt`, which the workflow installs from.
+1. Commit the changes, including `requirements-dev.txt` if you compiled it, because the workflow installs from it.
 
 #### Example: Markdown formatting
 
