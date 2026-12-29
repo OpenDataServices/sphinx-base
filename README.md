@@ -125,6 +125,7 @@ GitHub Actions runs these checks on pull requests, and on pushes to `main`.
 - [Markdown formatting](#markdown-formatting) (`.github/workflows/mdformat.yml` / `.mdformat.toml`)
 - [Spelling](#spelling) (`.github/workflows/typos.yml` / `.typos.toml`)
 - [Sphinx build](#sphinx-build) (`.github/workflows/sphinx-build.yml`)
+- [Links](#links) (`.github/workflows/linkcheck.yml` / `linkcheck_` settings in `docs/conf.py`)
 
 To run the checks locally, install the development requirements in your venv:
 
@@ -177,6 +178,20 @@ jobs:
     with:
       python-version: "3.12"
 ```
+
+### Links
+
+To check for broken links to other websites, from the `docs` directory:
+
+```
+make linkcheck
+```
+
+A link can fail even though it works in a browser, because some websites block automated requests. To skip a link, add a regular expression that matches it to `linkcheck_ignore` in `docs/conf.py`. To skip whole pages, use `linkcheck_exclude_documents`.
+
+Don't make this a required check in GitHub, because a problem with another website would stop you from merging pull requests.
+
+As with the Sphinx build, you can set `python-version` in the workflow file that calls this one.
 
 ### Reusing the checks in other projects
 

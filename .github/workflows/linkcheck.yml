@@ -1,0 +1,37 @@
+# Check for broken links to other websites in the documentation.
+#
+# Other repositories can call this workflow. See "Reusing the checks in other projects" in README.md.
+name: linkcheck
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+    inputs:
+      python-version:
+        description: The version of Python to build the documentation with.
+        type: string
+        default: "3.14"
+
+permissions:
+  contents: read
+
+jobs:
+  linkcheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: true
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          # Inputs are only set when another workflow calls this one
+          python-version: ${{ inputs.python-version || '3.14' }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: pip install -r requirements.txt
+      # If a link works in a browser but fails here, add it to linkcheck_ignore in docs/conf.py
+      - run: make linkcheck
+        working-directory: docs

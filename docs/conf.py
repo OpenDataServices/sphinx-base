@@ -354,3 +354,6 @@ locale_dirs = ['locale/']   # path is example but recommended.
 gettext_compact = False     # optional.
 
 togglebutton_hint = ""
+
+# Don't check the links in the sample content
+linkcheck_exclude_documents = [r'kitchen-sink/.*']
