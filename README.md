@@ -180,8 +180,6 @@ make linkcheck
 
 A link can fail even though it works in a browser, because some websites block automated requests. To skip a link, add a regular expression that matches it to `linkcheck_ignore` in `docs/conf.py`. To skip whole pages, use `linkcheck_exclude_documents`.
 
-Don't make this a required check in GitHub, because a problem with another website would stop you from merging pull requests.
-
 ### Python code
 
 To sort imports and format all Python files, from the root of the repository:
@@ -198,3 +196,17 @@ flake8
 ```
 
 To report badly formatted files without changing them, use `isort --check .` and `black --check .`
+
+### Configuring the checks
+
+By default, you can merge a pull request even if a check fails. To prevent that, import the rules in `.github/rulesets/main.json`. GitHub doesn't copy these settings when you create a repository from a template, so you need to do this once for each repository:
+
+1. In the repository on GitHub, go to **Settings**, then **Rules**, then **Rulesets**.
+
+1. Select **New ruleset**, then **Import a ruleset**, and open your copy of `main.json`.
+
+1. Remove any checks that the project doesn't use. Otherwise, GitHub waits for them to run and blocks every merge.
+
+1. Select **Create**.
+
+The rules apply to the default branch. They also stop anyone from pushing changes straight to it, because the checks need to pass first. The link check isn't included, so that a problem with another website can't stop you from merging.
