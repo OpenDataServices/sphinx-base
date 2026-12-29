@@ -1,13 +1,10 @@
 # Check spelling in documentation, JSON and CSV files.
-#
-# Other repositories can call this workflow. See "Reusing the checks in other projects" in README.md.
 name: typos
 
 on:
   push:
     branches: [main]
   pull_request:
-  workflow_call:
 
 permissions:
   contents: read

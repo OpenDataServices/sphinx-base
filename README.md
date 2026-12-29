@@ -169,16 +169,6 @@ make clean dirhtml SPHINXOPTS="-W --keep-going"
 
 Projects that use Read the Docs don't need this workflow if they build pull requests and set `fail_on_warning: true` in `.readthedocs.yaml`, as this repository does. It's intended for projects that are hosted elsewhere.
 
-The workflow uses Python 3.14 by default. To use a different version, set `python-version` in the workflow file that calls it:
-
-```yaml
-jobs:
-  sphinx-build:
-    uses: OpenDataServices/sphinx-base/.github/workflows/sphinx-build.yml@main
-    with:
-      python-version: "3.12"
-```
-
 ### Links
 
 To check for broken links to other websites, from the `docs` directory:
@@ -190,53 +180,3 @@ make linkcheck
 A link can fail even though it works in a browser, because some websites block automated requests. To skip a link, add a regular expression that matches it to `linkcheck_ignore` in `docs/conf.py`. To skip whole pages, use `linkcheck_exclude_documents`.
 
 Don't make this a required check in GitHub, because a problem with another website would stop you from merging pull requests.
-
-As with the Sphinx build, you can set `python-version` in the workflow file that calls this one.
-
-### Reusing the checks in other projects
-
-Each check has its own workflow, so that you can choose which to use. The workflows run in your project, using your project's own configuration and requirements.
-
-To add a check to a project:
-
-1. Copy the check's configuration file, if it has one, and edit it to suit the project. The list in [Checks](#checks) shows the files for each check.
-
-1. Add any development packages that the check needs to `requirements-dev.in`, copying the file from this repository if the project doesn't have one. Then compile it:
-
-   ```
-   pip-compile requirements-dev.in
-   ```
-
-1. Install the development requirements, run the check locally and fix any problems.
-
-1. Create a workflow file in `.github/workflows` that calls the workflow in this repository:
-
-   ```yaml
-   name: <check>
-
-   on:
-     push:
-       branches: [main]
-     pull_request:
-
-   permissions:
-     contents: read
-
-   jobs:
-     <check>:
-       uses: OpenDataServices/sphinx-base/.github/workflows/<check>.yml@main
-   ```
-
-1. Commit the changes, including `requirements-dev.txt` if you compiled it, because the workflow installs from it.
-
-#### Example: Markdown formatting
-
-1. Copy `.mdformat.toml` and edit `exclude` to list any files that shouldn't be formatted.
-
-1. Add `mdformat` and `mdformat-myst` to `requirements-dev.in`, and compile it.
-
-1. Run `mdformat .` to format the existing files, and check that the docs still build.
-
-1. Create `.github/workflows/mdformat.yml`, using the template above with `mdformat` in place of `<check>`.
-
-1. Commit the changes.
