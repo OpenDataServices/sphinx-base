@@ -1,0 +1,28 @@
+# Only check the file types listed below, to avoid false alarms in code
+[default]
+check-file = false
+# The variety of English to enforce: "en-gb", "en-us", "en-ca" or "en-au". Use "en" to accept any variety
+locale = "en-gb"
+
+# For Oxford spelling (British English with -ize endings), use the "en-gb" locale and uncomment this setting.
+# It accepts words with -ize endings, but it also skips any typos in them
+# extend-ignore-re = ['\b\w+iz(e|ed|es|er|ers|ing|ation|ations|ational)\b']
+
+# Words to accept, written as word = "word". To reject a word, set it to its correction instead, for example
+# organise = "organize" for Oxford spelling
+[default.extend-words]
+# Lorem ipsum
+dolor = "dolor"
+nam = "nam"
+varius = "varius"
+
+[type.docs]
+check-file = true
+extend-glob = ["*.csv", "*.json", "*.md", "*.rst"]
+
+# Files that aren't ours to correct. Files ignored by Git are skipped automatically
+[files]
+extend-exclude = [
+    "docs/_static/docson/",
+    "docs/kitchen-sink/",
+]

@@ -1,10 +1,8 @@
-Sphinx Base Features
-====================
+# Sphinx Base Features
 
-Tables
-------
+## Tables
 
-Table without horizonal scrollbar:
+Table without horizontal scrollbar:
 
 ```{eval-rst}
 .. list-table::
@@ -33,14 +31,13 @@ Table without horizonal scrollbar:
 
 Link to [a ref](a-ref).
 
-
 ```{eval-rst}
 .. _a-ref:
 ```
+
 ### Referenced section
 
-Markdown inside an admonition
------------------------------
+## Markdown inside an admonition
 
 ```{eval-rst}
 .. admonition:: Admonition
@@ -53,17 +50,14 @@ Markdown inside an admonition
 
 (from <https://sphinxcontrib-opendataservices.readthedocs.io/en/latest/misc/>)
 
-JSONSchema
-----------
+## JSONSchema
 
 ```{eval-rst}
 .. jsonschema:: _static/example_schema.json
 ```
 
-JSONSchema with docson
-----------------------
+## JSONSchema with docson
 
 <script src="../_static/docson/widget.js" data-schema="../../_static/example_schema.json"></script>
 
 For more examples see <https://sphinxcontrib-opendataservices.readthedocs.io/en/latest/jsonschema/>
-

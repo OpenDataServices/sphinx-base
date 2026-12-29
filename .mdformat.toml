@@ -1,0 +1,11 @@
+# Files that aren't ours to format. Setting `exclude` requires Python 3.13 or later.
+exclude = [
+    ".ve/**",
+    ".venv/**",
+    "**/_build/**",
+    "docs/_static/docson/**",
+]
+
+# By default, mdformat deletes footnotes that are never referenced.
+[plugin.footnote]
+keep_orphans = true
