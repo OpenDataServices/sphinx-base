@@ -19,6 +19,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 - Set `language` to `en`, as Sphinx warns if it is `None`
 - Fix Sphinx build warnings in the example pages
 - Build with `dirhtml` on Read the Docs, to match local builds
+- Fail the build on Read the Docs if there are any warnings
 - Fix the path to the docson viewer in the features page, so that it works with `dirhtml`
 - Format Markdown files with mdformat
 
