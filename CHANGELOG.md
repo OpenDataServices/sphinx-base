@@ -29,6 +29,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 - Fix the path to the docson viewer in the features page, so that it works with `dirhtml`
 - Format Markdown files with mdformat
 - Format Python files with black
+- Move the example schema to the `schema` directory, replace its contents with a more realistic example, and add example codelists
 
 ## 2024-01-26
 

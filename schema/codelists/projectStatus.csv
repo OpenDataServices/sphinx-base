@@ -1,0 +1,4 @@
+Code,Title,Description
+planned,Planned,The project has been proposed or approved but work hasn't started.
+active,Active,Work on the project is in progress.
+completed,Completed,Work on the project has finished.
