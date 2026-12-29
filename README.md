@@ -5,17 +5,17 @@ maintained extensions) for Open Data Services docs projects.
 
 ## Features
 
-* Markdown support (thanks to myst-parser)
-* Internationalisation
-* Wrapping text in tables, to avoid having horizontal scrollbars
-* Extra directives you can use, thanks to our extensions, see the docs of those for more information:
+- Markdown support (thanks to myst-parser)
+- Internationalisation
+- Wrapping text in tables, to avoid having horizontal scrollbars
+- Extra directives you can use, thanks to our extensions, see the docs of those for more information:
   - https://sphinxcontrib-opendataservices.readthedocs.io/en/latest/
   - https://sphinxcontrib-opendataservices-jsonschema.readthedocs.io/en/latest/use.html
 
 ## Building the documentation
 
 ### Build the docs locally
-  
+
 You need Python 3.13 or later.
 
 Assuming a unix based system:
@@ -46,8 +46,8 @@ make dirhtml
 
 Built docs are in `docs/_build/dirhtml`.
 
-
 Viewing the docs:
+
 ```
 cd _build/dirhtml
 python -m http.server
@@ -64,29 +64,27 @@ make autobuild
 
 Then go to http://localhost:8000/ in a browser. Press Ctrl+C to stop.
 
-
 ### Building on readthedocs
 
 Initial setup:
 
-* Select your repo at: https://readthedocs.org/dashboard/import/
-* Tick: "Edit advanced project options:"
-* Click "Next" button
-* Documentation type: "Sphinx HtmlDir"
-* Click "Finish" button
-* Click "Admin" button, then "Advanced Settings" in the left hand nav
-* Requirements file: `requirements.txt`
-* Python interpreter: "CPython 3.x"
-* Click "Submit" button
-
-
+- Select your repo at: https://readthedocs.org/dashboard/import/
+- Tick: "Edit advanced project options:"
+- Click "Next" button
+- Documentation type: "Sphinx HtmlDir"
+- Click "Finish" button
+- Click "Admin" button, then "Advanced Settings" in the left hand nav
+- Requirements file: `requirements.txt`
+- Python interpreter: "CPython 3.x"
+- Click "Submit" button
 
 ### Translations
 
 Translations are generally done using this transifex project.
 Create one at https://www.transifex.com/OpenDataServices/add/ :
-* Select "Public project" and "File-based Project".
-* Add the url of the project to this README, e.g. https://www.transifex.com/OpenDataServices/sphinx-base/dashboard/
+
+- Select "Public project" and "File-based Project".
+- Add the url of the project to this README, e.g. https://www.transifex.com/OpenDataServices/sphinx-base/dashboard/
 
 How to push new text up to Transifex:
 
