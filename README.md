@@ -117,3 +117,75 @@ If translations are added locally, these can also be pushed up to Transifex:
 ```
 tx push -t --skip
 ```
+
+## Checks
+
+GitHub Actions runs these checks on pull requests, and on pushes to `main`.
+
+- [Markdown formatting](#markdown-formatting) (`.github/workflows/mdformat.yml` / `.mdformat.toml`)
+
+To run the checks locally, install the development requirements in your venv:
+
+```
+pip install -r requirements-dev.txt
+```
+
+### Markdown formatting
+
+To format all Markdown files, from the root of the repository:
+
+```
+mdformat .
+```
+
+To report unformatted files without changing them, use `mdformat --check .`
+
+**Don't use mdformat in projects that use MyST's colon fences** (`:::{note}`). It breaks them, by changing them to `:::\{note}` ([mdformat-myst issue 13](https://github.com/executablebooks/mdformat-myst/issues/13)). Use backtick fences instead.
+
+### Reusing the checks in other projects
+
+Each check has its own workflow, so that you can choose which to use. The workflows run in your project, using your project's own configuration and development requirements.
+
+To add a check to a project:
+
+1. Copy the check's configuration file, if it has one, and edit it to suit the project. The list in [Checks](#checks) shows the files for each check.
+
+1. Add the packages that the check needs to `requirements-dev.in`, copying the file from this repository if the project doesn't have one. Then compile it:
+
+   ```
+   pip-compile requirements-dev.in
+   ```
+
+1. Install the development requirements, run the check locally and fix any problems.
+
+1. Create a workflow file in `.github/workflows` that calls the workflow in this repository:
+
+   ```yaml
+   name: <check>
+
+   on:
+     push:
+       branches: [main]
+     pull_request:
+
+   permissions:
+     contents: read
+
+   jobs:
+     <check>:
+       uses: OpenDataServices/sphinx-base/.github/workflows/<check>.yml@main
+   ```
+
+1. Commit the changes, including the compiled `requirements-dev.txt`, which the workflow installs from.
+
+#### Example: Markdown formatting
+
+1. Copy `.mdformat.toml` and edit `exclude` to list any files that shouldn't be formatted.
+
+1. Add `mdformat` and `mdformat-myst` to `requirements-dev.in`, and compile it.
+
+1. Run `mdformat .` to format the existing files, and check that the docs still build.
+
+1. Create `.github/workflows/mdformat.yml`, using the template above with `mdformat` in place of `<check>`.
+
+1. Commit the changes.
