@@ -42,5 +42,7 @@ ruamel-yaml==0.19.1
     #   mdformat-myst
 toml==0.10.2
     # via mdformat-front-matters
+typos==1.53.0
+    # via -r requirements-dev.in
 wcwidth==0.9.6
     # via mdformat-gfm

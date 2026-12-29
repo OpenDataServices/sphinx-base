@@ -2,3 +2,4 @@
 -c requirements.txt
 mdformat
 mdformat-myst
+typos

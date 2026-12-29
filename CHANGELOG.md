@@ -9,7 +9,8 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 ### Added
 
 - Add sphinx-autobuild, to rebuild and reload the docs automatically when editing locally
-- Add a GitHub Actions workflow to check Markdown formatting with mdformat, which other projects can reuse
+- Add a reusable GitHub Actions workflow to check Markdown formatting with mdformat
+- Add a reusable GitHub Actions workflow to check spelling with typos
 
 ### Changed
 

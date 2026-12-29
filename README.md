@@ -123,6 +123,7 @@ tx push -t --skip
 GitHub Actions runs these checks on pull requests, and on pushes to `main`.
 
 - [Markdown formatting](#markdown-formatting) (`.github/workflows/mdformat.yml` / `.mdformat.toml`)
+- [Spelling](#spelling) (`.github/workflows/typos.yml` / `.typos.toml`)
 
 To run the checks locally, install the development requirements in your venv:
 
@@ -141,6 +142,20 @@ mdformat .
 To report unformatted files without changing them, use `mdformat --check .`
 
 **Don't use mdformat in projects that use MyST's colon fences** (`:::{note}`). It breaks them, by changing them to `:::\{note}` ([mdformat-myst issue 13](https://github.com/executablebooks/mdformat-myst/issues/13)). Use backtick fences instead.
+
+### Spelling
+
+To check the spelling in Markdown, reStructuredText, JSON and CSV files, from the root of the repository:
+
+```
+typos
+```
+
+To correct the mistakes automatically, use `typos --write-changes`, then review the changes.
+
+The check looks for common misspellings, so it won't find every mistake. It doesn't check grammar.
+
+To accept a word or skip a file, edit `.typos.toml`. You can also use it to choose which variety of English to enforce, by changing `locale`.
 
 ### Reusing the checks in other projects
 
