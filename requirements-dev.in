@@ -1,5 +1,8 @@
 # Keep versions compatible with requirements.txt, so that both can be installed together
 -c requirements.txt
+black
+flake8
+isort
 mdformat
 mdformat-myst
 typos

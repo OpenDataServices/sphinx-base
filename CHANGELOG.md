@@ -14,6 +14,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
   - spelling
   - Sphinx build failures and warnings
   - external links
+  - Python code
 - Add `requirements-dev.txt`, for the tools needed to run the checks locally
 
 ### Changed
@@ -26,6 +27,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
 - Fail the build on Read the Docs if there are any warnings
 - Fix the path to the docson viewer in the features page, so that it works with `dirhtml`
 - Format Markdown files with mdformat
+- Format Python files with black
 
 ## 2024-01-26
 

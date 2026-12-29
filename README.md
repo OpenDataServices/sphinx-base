@@ -126,6 +126,7 @@ GitHub Actions runs these checks on pull requests, and on pushes to `main`.
 - [Spelling](#spelling) (`.github/workflows/typos.yml` / `.typos.toml`)
 - [Sphinx build](#sphinx-build) (`.github/workflows/sphinx-build.yml`)
 - [Links](#links) (`.github/workflows/linkcheck.yml` / `linkcheck_` settings in `docs/conf.py`)
+- [Python code](#python-code) (`.github/workflows/lint.yml` / `setup.cfg`)
 
 To run the checks locally, install the development requirements in your venv:
 
@@ -180,3 +181,20 @@ make linkcheck
 A link can fail even though it works in a browser, because some websites block automated requests. To skip a link, add a regular expression that matches it to `linkcheck_ignore` in `docs/conf.py`. To skip whole pages, use `linkcheck_exclude_documents`.
 
 Don't make this a required check in GitHub, because a problem with another website would stop you from merging pull requests.
+
+### Python code
+
+To sort imports and format all Python files, from the root of the repository:
+
+```
+isort .
+black .
+```
+
+To check for errors, such as unused imports:
+
+```
+flake8
+```
+
+To report badly formatted files without changing them, use `isort --check .` and `black --check .`
