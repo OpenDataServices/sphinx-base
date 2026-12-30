@@ -3,6 +3,9 @@
 black
 flake8
 isort
+jscc
 mdformat
 mdformat-myst
+ocdskit
+pytest
 typos

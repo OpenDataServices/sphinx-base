@@ -127,12 +127,23 @@ GitHub Actions runs these checks on pull requests, and on pushes to `main`.
 - [Sphinx build](#sphinx-build) (`.github/workflows/sphinx-build.yml`)
 - [Links](#links) (`.github/workflows/linkcheck.yml` / `linkcheck_` settings in `docs/conf.py`)
 - [Python code](#python-code) (`.github/workflows/lint.yml` / `setup.cfg`)
+- [JSON files](#json-files) (`.github/workflows/pytest.yml` / `tests`)
 
 To run the checks locally, install the development requirements in your venv:
 
 ```
 pip install -r requirements-dev.txt
 ```
+
+### If a check fails
+
+1. At the bottom of the pull request on GitHub, find the check with a red cross and select it to open its log. The step that failed is marked with a red cross too.
+
+1. Find the error in the log. It usually names the file that has the problem.
+
+1. Follow the guidance for the check below to fix the problem, then run the check locally to confirm that it passes.
+
+1. Commit and push your changes. The checks run again automatically.
 
 ### Markdown formatting
 
@@ -196,6 +207,52 @@ flake8
 ```
 
 To report badly formatted files without changing them, use `isort --check .` and `black --check .`
+
+### Reading test results
+
+The remaining checks are tests, which you run using a tool called pytest. To run all the tests, from the root of the repository:
+
+```
+pytest
+```
+
+If the last line says that all the tests passed, there's nothing to fix. Otherwise, look for the "warnings summary" section. It lists the name of each test that failed, followed by the files that have problems. For example, in this shortened output, the `test_indent` test failed because of `schema/example_schema.json`:
+
+```
+=============================== warnings summary ===============================
+tests/test_json.py::test_indent
+  .../util.py:71: UserWarning: ERROR: .../schema/example_schema.json is not indented as expected, run: ocdskit indent .../schema/example_schema.json
+    warnings.warn("ERROR: " + warn_message.format(*args))
+```
+
+The important part is the text after `ERROR:`. You can ignore the lines that mention `util.py` or `warnings.warn`, which refer to the code that runs the test.
+
+To find out what a test checks and how to fix the problem, look up its name in the sections below. To run one file of tests, use its path, for example `pytest tests/test_json.py`
+
+### JSON files
+
+These tests are in `tests/test_json.py`. If a file fails `test_valid`, fix that first. The other tests can't check a file with a syntax error, and `ocdskit indent` deletes repeated keys without warning you.
+
+To skip a directory, add it to `EXCLUDED` in `tests/__init__.py`.
+
+#### test_valid
+
+The file has a syntax error, such as a missing comma, or an object has the same key twice.
+
+- For a syntax error, go to the line and column in the message. The mistake is often at the end of the line before.
+- For a repeated key, the message gives only the name of the key. Find it in the file, then rename or remove one of them.
+
+#### test_not_empty
+
+The file has no content, or only an empty object (`{}`) or array (`[]`).
+
+Add the missing content, or delete the file if you don't need it.
+
+#### test_indent
+
+The file's indentation or line breaks aren't in the standard format.
+
+Run `pytest` locally, then run the `ocdskit indent` command in the message. It corrects the file for you.
 
 ### Configuring the checks
 

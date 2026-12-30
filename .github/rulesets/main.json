@@ -4,7 +4,9 @@
   "enforcement": "active",
   "conditions": {
     "ref_name": {
-      "include": ["~DEFAULT_BRANCH"],
+      "include": [
+        "~DEFAULT_BRANCH"
+      ],
       "exclude": []
     }
   },
@@ -15,10 +17,26 @@
         "strict_required_status_checks_policy": false,
         "do_not_enforce_on_create": false,
         "required_status_checks": [
-          { "context": "lint", "integration_id": 15368 },
-          { "context": "mdformat", "integration_id": 15368 },
-          { "context": "sphinx-build", "integration_id": 15368 },
-          { "context": "typos", "integration_id": 15368 }
+          {
+            "context": "lint",
+            "integration_id": 15368
+          },
+          {
+            "context": "mdformat",
+            "integration_id": 15368
+          },
+          {
+            "context": "pytest",
+            "integration_id": 15368
+          },
+          {
+            "context": "sphinx-build",
+            "integration_id": 15368
+          },
+          {
+            "context": "typos",
+            "integration_id": 15368
+          }
         ]
       }
     }
