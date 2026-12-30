@@ -53,7 +53,15 @@ Link to [a ref](a-ref).
 ## JSONSchema
 
 ```{eval-rst}
-.. jsonschema:: _static/example_schema.json
+.. jsonschema:: ../schema/example_schema.json
+    :collapse: documents
+```
+
+### Document
+
+```{eval-rst}
+.. jsonschema:: ../schema/example_schema.json
+    :pointer: /$defs/Document
 ```
 
 ## JSONSchema with docson

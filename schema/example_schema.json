@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema-extension.readthedocs.io/2__0__0/2020-12/metaschema.json",
+  "title": "Project",
+  "description": "An infrastructure project, such as building a road.",
+  "type": "object",
+  "properties": {
+    "id": {
+      "title": "Identifier",
+      "description": "A unique identifier for the project.",
+      "type": "string",
+      "minLength": 1
+    },
+    "title": {
+      "title": "Title",
+      "description": "The title of the project.",
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "title": "Status",
+      "description": "The current status of the project, from the closed projectStatus codelist.",
+      "type": "string",
+      "codelist": "projectStatus.csv",
+      "enum": [
+        "planned",
+        "active",
+        "completed"
+      ]
+    },
+    "startDate": {
+      "title": "Start date",
+      "description": "The date on which work on the project started, or is due to start, in the format given in [RFC 3339](https://datatracker.ietf.org/doc/html/rfc3339).",
+      "type": "string",
+      "format": "date"
+    },
+    "documents": {
+      "title": "Documents",
+      "description": "Documents about the project.",
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/Document"
+      },
+      "uniqueItems": true,
+      "minItems": 1
+    }
+  },
+  "required": [
+    "id"
+  ],
+  "$defs": {
+    "Document": {
+      "title": "Document",
+      "description": "A document about a project.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "title": "Identifier",
+          "description": "An identifier for the document, which is unique within the project.",
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "title": "Title",
+          "description": "The title of the document.",
+          "type": "string",
+          "minLength": 1
+        },
+        "type": {
+          "title": "Document type",
+          "description": "The type of document, from the open documentType codelist.",
+          "type": "string",
+          "codelist": "documentType.csv",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "id",
+        "title"
+      ],
+      "minProperties": 1
+    }
+  },
+  "minProperties": 1
+}

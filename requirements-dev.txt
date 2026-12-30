@@ -4,16 +4,71 @@
 #
 #    pip-compile requirements-dev.in
 #
+attrs==26.1.0
+    # via
+    #   -c requirements.txt
+    #   cattrs
+    #   jsonschema
+    #   referencing
+    #   requests-cache
+bitsets==0.9.1
+    # via concepts
 black==26.12.0
     # via -r requirements-dev.in
+cattrs==26.2.1
+    # via requests-cache
+certifi==2026.11.20
+    # via
+    #   -c requirements.txt
+    #   requests
+charset-normalizer==3.5.3
+    # via
+    #   -c requirements.txt
+    #   requests
 click==8.5.1
     # via
     #   -c requirements.txt
     #   black
+concepts==0.9.2
+    # via ocdskit
 flake8==7.5.0
     # via -r requirements-dev.in
+graphviz==0.21
+    # via concepts
+idna==3.22
+    # via
+    #   -c requirements.txt
+    #   requests
+    #   url-normalize
+ijson==3.6.0
+    # via ocdskit
+iniconfig==2.3.1
+    # via pytest
 isort==9.0.2
     # via -r requirements-dev.in
+jscc==0.5.0
+    # via
+    #   -c requirements.txt
+    #   -r requirements-dev.in
+json-merge-patch==0.3.0
+    # via
+    #   -c requirements.txt
+    #   jscc
+    #   ocdsextensionregistry
+jsonref==1.1.0
+    # via
+    #   -c requirements.txt
+    #   -r requirements-dev.in
+    #   jscc
+    #   ocdsextensionregistry
+    #   ocdskit
+    #   ocdsmerge
+jsonschema==4.26.0
+    # via
+    #   -r requirements-dev.in
+    #   ocdskit
+jsonschema-specifications==2025.9.1
+    # via jsonschema
 markdown-it-py==4.4.0
     # via
     #   -c requirements.txt
@@ -52,27 +107,74 @@ mypy-extensions==1.2.0
     # via
     #   black
     #   isort
+ocdsextensionregistry==0.7.0
+    # via ocdskit
+ocdskit==1.7.0
+    # via -r requirements-dev.in
+ocdsmerge==0.8.0
+    # via ocdskit
 packaging==26.4
     # via
     #   -c requirements.txt
     #   black
+    #   pytest
 pathspec==1.1.1
     # via black
 platformdirs==4.16.0
-    # via black
+    # via
+    #   black
+    #   requests-cache
+pluggy==1.7.0
+    # via pytest
 pycodestyle==2.15.0
     # via flake8
 pyflakes==4.1.0
     # via flake8
+pygments==2.21.1
+    # via
+    #   -c requirements.txt
+    #   pytest
+pytest==9.2.0
+    # via -r requirements-dev.in
 pytokens==0.4.1
     # via black
+referencing==0.37.0
+    # via
+    #   -c requirements.txt
+    #   jsonschema
+    #   jsonschema-specifications
+requests==2.34.2
+    # via
+    #   -c requirements.txt
+    #   jscc
+    #   ocdsextensionregistry
+    #   ocdsmerge
+    #   requests-cache
+requests-cache==1.4.0
+    # via ocdsextensionregistry
+rpds-py==2026.12.2
+    # via
+    #   -c requirements.txt
+    #   jsonschema
+    #   referencing
 ruamel-yaml==0.19.1
     # via
     #   mdformat-front-matters
     #   mdformat-myst
 toml==0.10.2
     # via mdformat-front-matters
+typing-extensions==4.16.0
+    # via
+    #   -c requirements.txt
+    #   cattrs
 typos==1.53.0
     # via -r requirements-dev.in
+url-normalize==4.1.0
+    # via requests-cache
+urllib3==2.8.1
+    # via
+    #   -c requirements.txt
+    #   requests
+    #   requests-cache
 wcwidth==0.9.6
     # via mdformat-gfm

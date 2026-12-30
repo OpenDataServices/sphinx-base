@@ -1,5 +1,6 @@
 # Files that aren't ours to format. Setting `exclude` requires Python 3.13 or later.
 exclude = [
+    ".pytest_cache/**",
     ".ve/**",
     ".venv/**",
     "**/_build/**",
