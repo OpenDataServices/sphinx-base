@@ -128,7 +128,9 @@ GitHub Actions runs these checks on pull requests, and on pushes to `main`.
 - [Links](#links) (`.github/workflows/linkcheck.yml` / `linkcheck_` settings in `docs/conf.py`)
 - [Python code](#python-code) (`.github/workflows/lint.yml` / `setup.cfg`)
 - [JSON files](#json-files) (`.github/workflows/pytest.yml` / `tests/test_json.py`)
-- [JSON Schema files and their codelists](#schemas) (`.github/workflows/pytest.yml` / `tests/test_schema.py`)
+- [JSON Schema files](#schemas) (`.github/workflows/pytest.yml` / `tests/test_schema.py`)
+- [CSV files](#csv-files) (`.github/workflows/pytest.yml` / `tests/test_csv.py`)
+- [Codelists](#codelists) (`.github/workflows/pytest.yml` / `tests/test_codelists.py`)
 
 To run the checks locally, install the development requirements in your venv:
 
@@ -256,7 +258,7 @@ Run the `ocdskit indent` command in the message, from the root of the repository
 
 ### Schemas
 
-These tests are in `tests/test_schema.py`. They check the JSON Schema files in the `schema` directory, and the codelists that they refer to.
+These tests are in `tests/test_schema.py`. They check the JSON Schema files in the `schema` directory.
 
 If a schema fails `test_metaschema` or `test_ref`, fix that first, because those problems can cause other tests to fail too.
 
@@ -326,6 +328,67 @@ Add an `id` field to the object's definition, and add `id` to its `required` lis
 The schema allows empty strings, arrays or objects, or arrays with repeated items.
 
 Run the `ocdskit schema-strict` command in the message, from the root of the repository. It adds the missing rules for you, such as `minLength`.
+
+### CSV files
+
+These tests are in `tests/test_csv.py`.
+
+If a file fails `test_encoding`, `test_columns` or `test_rows`, fix that first, because those problems can cause other tests to fail too.
+
+Row numbers in the messages count the header as row 1, like in a spreadsheet.
+
+#### test_encoding
+
+The file isn't saved in the format that the tests expect, called UTF-8. This often happens when you save a CSV file in Excel. It can stop software from reading the file, or change accented letters and symbols.
+
+To fix it in VS Code:
+
+1. Open the file, then select the name of the encoding in the bar at the bottom of the window.
+
+1. If the message says "another encoding" and some letters or symbols in the file look wrong, select **Reopen with Encoding** and choose the original encoding. For files from Excel, that's usually **Western (Windows 1252)**. Then select the name of the encoding again.
+
+1. Select **Save with Encoding**, then **UTF-8**. Don't choose **UTF-8 with BOM**.
+
+#### test_columns
+
+A column has no name, or has the same name as another column.
+
+Name the column, or delete it if you don't need it.
+
+#### test_rows
+
+A row is blank, or has a different number of cells from the header.
+
+Delete the row if it's blank. Otherwise, look for a missing or extra comma. If a value contains a comma, put double quotes around the value, for example `"Roads, bridges and tunnels"`.
+
+#### test_whitespace
+
+A cell starts or ends with a space or line break.
+
+Delete the space or line break. In a text editor, check for spaces after commas.
+
+### Codelists
+
+These tests are in `tests/test_codelists.py`. They check codelists, which are the CSV files in the `schema` directory that have a `Code` column. They also check that schemas and codelists match.
+
+If a codelist fails any of the tests for [CSV files](#csv-files), fix that first.
+
+#### test_codelist_schema
+
+The codelist breaks the rules for writing codelists.
+
+- "is a required property" means that the codelist needs that column. All codelists need `Code`, `Title` and `Description`.
+- "Additional properties are not allowed" means that the column isn't one of those that codelists can have. Check its spelling.
+- "is blank" means that the cell needs a value.
+- "isn't in the expected format" means that the value doesn't match the pattern for that column. Codes are usually in camelCase, such as `progressReport`.
+
+The rules are in `tests/schema/codelist-schema.json`. It's a copy of version 1.0.0 of the schema from [codelist-schema](https://github.com/OpenDataServices/codelist-schema), which lists the columns that you can use. If your standard uses codes from elsewhere that don't match the pattern, edit the `pattern` for `Code` in the copy.
+
+#### test_unique_codes
+
+A codelist includes the same code more than once.
+
+Delete the repeated row, or change its code.
 
 #### test_codelists_exist
 

@@ -25,4 +25,5 @@ extend-glob = ["*.csv", "*.json", "*.md", "*.rst"]
 extend-exclude = [
     "docs/_static/docson/",
     "docs/kitchen-sink/",
+    "tests/schema/",
 ]
