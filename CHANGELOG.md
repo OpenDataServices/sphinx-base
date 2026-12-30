@@ -16,6 +16,7 @@ The format is based on [Keep a Changelog](http://keepachangelog.com/en/1.0.0/)
   - external links
   - Python code
   - JSON files
+  - JSON Schema files and their codelists
 - Add `requirements-dev.txt`, for the tools needed to run the checks locally
 - Add a GitHub ruleset to require the checks to pass before merging
 

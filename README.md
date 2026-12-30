@@ -127,7 +127,8 @@ GitHub Actions runs these checks on pull requests, and on pushes to `main`.
 - [Sphinx build](#sphinx-build) (`.github/workflows/sphinx-build.yml`)
 - [Links](#links) (`.github/workflows/linkcheck.yml` / `linkcheck_` settings in `docs/conf.py`)
 - [Python code](#python-code) (`.github/workflows/lint.yml` / `setup.cfg`)
-- [JSON files](#json-files) (`.github/workflows/pytest.yml` / `tests`)
+- [JSON files](#json-files) (`.github/workflows/pytest.yml` / `tests/test_json.py`)
+- [JSON Schema files and their codelists](#schemas) (`.github/workflows/pytest.yml` / `tests/test_schema.py`)
 
 To run the checks locally, install the development requirements in your venv:
 
@@ -216,16 +217,15 @@ The remaining checks are tests, which you run using a tool called pytest. To run
 pytest
 ```
 
-If the last line says that all the tests passed, there's nothing to fix. Otherwise, look for the "warnings summary" section. It lists the name of each test that failed, followed by the files that have problems. For example, in this shortened output, the `test_indent` test failed because of `schema/example_schema.json`:
+If the last line says that all the tests passed, there's nothing to fix. Otherwise, look for the "warnings summary" section. It lists the name of each test that failed, followed by the files that have problems. For example, in this output, the `test_indent` test failed because of `schema/example_schema.json`:
 
 ```
 =============================== warnings summary ===============================
 tests/test_json.py::test_indent
-  .../util.py:71: UserWarning: ERROR: .../schema/example_schema.json is not indented as expected, run: ocdskit indent .../schema/example_schema.json
-    warnings.warn("ERROR: " + warn_message.format(*args))
+  ERROR: schema/example_schema.json is not indented as expected, run: ocdskit indent schema/example_schema.json
 ```
 
-The important part is the text after `ERROR:`. You can ignore the lines that mention `util.py` or `warnings.warn`, which refer to the code that runs the test.
+If a failed test isn't listed there, look for its message in the "FAILURES" section instead.
 
 To find out what a test checks and how to fix the problem, look up its name in the sections below. To run one file of tests, use its path, for example `pytest tests/test_json.py`
 
@@ -252,7 +252,98 @@ Add the missing content, or delete the file if you don't need it.
 
 The file's indentation or line breaks aren't in the standard format.
 
-Run `pytest` locally, then run the `ocdskit indent` command in the message. It corrects the file for you.
+Run the `ocdskit indent` command in the message, from the root of the repository. It corrects the file for you.
+
+### Schemas
+
+These tests are in `tests/test_schema.py`. They check the JSON Schema files in the `schema` directory, and the codelists that they refer to.
+
+If a schema fails `test_metaschema` or `test_ref`, fix that first, because those problems can cause other tests to fail too.
+
+Most messages end with the location of the problem in the schema. For example, `/$defs/Document/properties/title` is the `title` field in the `Document` definition, under `$defs`. If there's nothing after "at", the problem is at the top level of the schema.
+
+Some tests allow exceptions, for when there's a good reason not to follow the rule. To add one, edit the test: a comment shows you what to add.
+
+#### test_schemas_found
+
+There are no schemas in the `schema` directory, so the other tests have nothing to check.
+
+Add a schema to the directory. If there's already one there, check that it passes the tests for [JSON files](#json-files).
+
+#### test_metaschema
+
+The schema breaks the rules for writing schemas, which are defined in a file called a metaschema.
+
+- "Unevaluated properties are not allowed" means that a keyword isn't recognised. It's usually misspelled, such as `titles` instead of `title`.
+- "is not valid under any of the given schemas" usually means that a keyword has the wrong value, such as `"type": "text"` instead of `"type": "string"`.
+
+The metaschema is `tests/schema/metaschema.json`. It's a copy of version 2.0.0 of the metaschema from [json-schema-extension](https://github.com/OpenDataServices/json-schema-extension), which adds keywords such as `codelist` to JSON Schema.
+
+#### test_ref
+
+A `$ref` refers to something that doesn't exist.
+
+Check the spelling of the `$ref`, and that the definition it refers to is in `$defs`.
+
+#### test_metadata
+
+The schema, or one of its fields or definitions, has no `title`, `description` or `type`.
+
+Add the missing keyword.
+
+#### test_array_items
+
+A field is an array, but doesn't say what the array contains.
+
+Add `items` to the field.
+
+#### test_items_type
+
+An array contains a type of value that isn't expected. By default, arrays can contain strings, numbers or other arrays.
+
+If the array contains objects, add a definition for the object to `$defs`, and refer to it using `$ref`. To allow another type, such as integers, add an exception.
+
+#### test_null_type
+
+A field's `type` includes `null`.
+
+Remove `null`. If the field is optional, leave it out of the `required` list instead.
+
+#### test_letter_case
+
+A field name isn't in camelCase (such as `startDate`), or the name of a definition isn't in PascalCase (such as `ContactPoint`). Names can only contain the letters A to Z, so numbers and underscores aren't allowed.
+
+Rename the field or definition, or add an exception.
+
+#### test_object_id
+
+An array contains objects that don't have an `id` field, or whose `id` field isn't required. Identifiers make it possible to refer to an object, and to tell whether two objects are the same.
+
+Add an `id` field to the object's definition, and add `id` to its `required` list. Some objects might not need an identifier, such as links or addresses. In that case, add an exception.
+
+#### test_strict
+
+The schema allows empty strings, arrays or objects, or arrays with repeated items.
+
+Run the `ocdskit schema-strict` command in the message, from the root of the repository. It adds the missing rules for you, such as `minLength`.
+
+#### test_codelists_exist
+
+The schema refers to a codelist that doesn't exist.
+
+Check that the `codelist` in the schema matches the name of a CSV file in `schema/codelists`, and that the file has a `Code` column.
+
+#### test_codelists_used
+
+There's a codelist that no schema refers to.
+
+Add `codelist` to the field that should use it, or delete the CSV file if you don't need it.
+
+#### test_enum
+
+The codes in a closed codelist's CSV file are different from the values in the field's `enum`.
+
+Add or remove codes so that the two match. If the codelist is meant to be open, remove `enum` from the field.
 
 ### Configuring the checks
 

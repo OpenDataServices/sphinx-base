@@ -4,6 +4,8 @@ black
 flake8
 isort
 jscc
+jsonref
+jsonschema
 mdformat
 mdformat-myst
 ocdskit
